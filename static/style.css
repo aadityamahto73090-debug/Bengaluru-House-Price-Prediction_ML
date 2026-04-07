@@ -1,0 +1,289 @@
+/* ============================================
+   House Price Predictor — CSS
+   Aesthetic: Luxury Real Estate / Dark Editorial
+   ============================================ */
+ 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+ 
+/* ── CSS Variables ── */
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8c97a;
+  --gold-dim:    rgba(201, 168, 76, 0.15);
+  --dark-bg:     #0d0d0d;
+  --card-bg:     #141414;
+  --card-border: rgba(201, 168, 76, 0.25);
+  --input-bg:    #1c1c1c;
+  --text-main:   #f0ece4;
+  --text-muted:  #888;
+  --radius:      14px;
+  --transition:  0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+ 
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body.bg-dark {
+  background-color: var(--dark-bg) !important;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 168, 76, 0.08) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  color: var(--text-main);
+}
+ 
+/* ── Container ── */
+.container {
+  max-width: 680px !important;
+  padding-bottom: 60px;
+}
+ 
+/* ── Card ── */
+.card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.06),
+    0 24px 80px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  overflow: hidden;
+  animation: cardReveal 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+ 
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ── Card Header ── */
+.card-header {
+  background: linear-gradient(135deg, #1a1710 0%, #1e1b0f 100%) !important;
+  border-bottom: 1px solid var(--card-border) !important;
+  padding: 40px 32px 36px !important;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.card-header::before {
+  content: '⌂';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 120px;
+  color: rgba(201, 168, 76, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+ 
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+ 
+.card-header h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(1.5rem, 4vw, 2rem) !important;
+  font-weight: 700 !important;
+  color: var(--gold-light) !important;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-shadow: 0 2px 20px rgba(201, 168, 76, 0.3);
+  margin: 0 !important;
+}
+ 
+/* ── Card Body ── */
+.card-body {
+  padding: 36px 32px 32px !important;
+}
+ 
+/* ── Row spacing ── */
+.row.g-0,
+.card-body form .row {
+  gap: 0;
+}
+ 
+/* ── Form Groups ── */
+[class*="col-md-6"],
+[class*="'col-md-6"] {
+  padding: 10px 14px !important;
+  width: 50% !important;
+  float: left;
+}
+ 
+[class*="col-md-12"],
+[class*="'col-md-12"] {
+  padding: 10px 14px !important;
+  width: 100% !important;
+  float: left;
+  clear: both;
+}
+ 
+/* Clear floats after form row */
+.card-body form .row::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+ 
+/* ── Labels ── */
+label {
+  display: block;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold) !important;
+  margin-bottom: 8px;
+}
+ 
+/* ── Inputs & Select ── */
+.form-control,
+select.form-control {
+  background: var(--input-bg) !important;
+  border: 1px solid rgba(201, 168, 76, 0.2) !important;
+  border-radius: 8px !important;
+  color: var(--text-main) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  padding: 11px 16px !important;
+  width: 100% !important;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+ 
+.form-control::placeholder {
+  color: var(--text-muted) !important;
+  font-weight: 300;
+}
+ 
+.form-control:focus,
+select.form-control:focus {
+  background: #222 !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px var(--gold-dim) !important;
+  outline: none !important;
+  color: var(--text-main) !important;
+}
+ 
+/* Select arrow */
+select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: left 14px center !important;
+  padding-left: 38px !important;
+  cursor: pointer;
+}
+ 
+select.form-control option {
+  background: #1c1c1c;
+  color: var(--text-main);
+}
+ 
+/* ── Predict Button ── */
+button.btn-primary.form-control {
+  background: linear-gradient(135deg, #b8902e 0%, var(--gold) 50%, #b8902e 100%) !important;
+  background-size: 200% 100% !important;
+  border: none !important;
+  border-radius: 8px !important;
+  color: #0d0d0d !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 28px !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background-position var(--transition), box-shadow var(--transition), transform 0.15s ease !important;
+  margin-top: 6px;
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25) !important;
+}
+ 
+button.btn-primary.form-control::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent 60%);
+  pointer-events: none;
+}
+ 
+button.btn-primary.form-control:hover {
+  background-position: right center !important;
+  box-shadow: 0 6px 32px rgba(201, 168, 76, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+ 
+button.btn-primary.form-control:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 12px rgba(201, 168, 76, 0.3) !important;
+}
+ 
+/* ── Prediction Result ── */
+dev.col-md-12 {
+  display: block;
+  margin-top: 24px;
+  padding: 0 14px;
+}
+ 
+#prediction:not(:empty) {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.08), rgba(201, 168, 76, 0.04));
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 18px 32px;
+  color: var(--gold-light) !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  animation: fadeSlideUp 0.4s ease both;
+  box-shadow: 0 4px 24px rgba(201, 168, 76, 0.1);
+}
+ 
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* "Wait predicting..." loading state */
+#prediction:not(:empty)[data-loading="true"] {
+  color: var(--text-muted) !important;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+ 
+/* ── Responsive ── */
+@media (max-width: 576px) {
+  [class*="col-md-6"],
+  [class*="'col-md-6"],
+  [class*="col-md-12"],
+  [class*="'col-md-12"] {
+    width: 100% !important;
+    float: none !important;
+  }
+ 
+  .card-header {
+    padding: 28px 20px 24px !important;
+  }
+ 
+  .card-body {
+    padding: 24px 20px 24px !important;
+  }
+}
+ 
